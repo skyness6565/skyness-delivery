@@ -10,9 +10,12 @@ import {
   Navigation,
   PackageCheck,
   Search,
+  UserRound,
+  Package,
 } from "lucide-react";
 
 import { formatMoney } from "@/lib/shipment-form";
+import { shipmentStatuses } from "@/lib/shipment-status";
 
 import { trackShipment } from "@/lib/tracking.functions";
 import {
@@ -143,32 +146,46 @@ function TrackingResult({ shipment }: { shipment: Shipment }) {
 
   return (
     <div className="mt-8 animate-enter overflow-hidden rounded-2xl border border-border bg-card shadow-card" aria-live="polite">
-      <div className="flex flex-col justify-between gap-5 border-b border-border p-6 sm:flex-row sm:items-start sm:p-8">
+      <div className="technical-grid flex flex-col justify-between gap-5 border-b border-border bg-ink p-6 text-ink-foreground sm:flex-row sm:items-start sm:p-8">
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <span
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-extrabold",
-                delivered ? "bg-success text-success-foreground" : "bg-primary-soft text-primary",
+                delivered ? "bg-success text-success-foreground" : "bg-primary text-primary-foreground",
               )}
             >
               {delivered ? <Check className="size-3.5" /> : <CircleDot className="size-3.5" />}
               {shipment.status}
             </span>
-            <span className="text-xs font-semibold text-muted-foreground">{shipment.service}</span>
+            <span className="text-xs font-semibold text-ink-foreground/70">{shipment.service}</span>
           </div>
-          <h2 className="mt-4 text-xl font-extrabold tracking-tight text-foreground">{shipment.tracking_number}</h2>
-          <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+          <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.2em] text-ink-foreground/60">Your shipment</p>
+          <h2 className="display-type mt-1 text-4xl tracking-wide text-ink-foreground">{shipment.tracking_number}</h2>
+          <p className="mt-3 flex items-center gap-1.5 text-sm text-ink-foreground/70">
             <MapPin className="size-4 text-primary" /> Latest: {shipment.current_location}
           </p>
         </div>
-        <div className="sm:text-right">
-          <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
+        <div className="rounded-xl border border-ink-foreground/15 bg-ink-foreground/5 p-5 sm:text-right">
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-ink-foreground/60">
             {delivered ? "Delivery completed" : "Estimated delivery"}
           </p>
-          <p className="mt-2 text-lg font-extrabold text-foreground">{formatShipmentDate(shipment.estimated_delivery)}</p>
+          <p className="mt-2 text-2xl font-extrabold text-ink-foreground">{formatShipmentDate(shipment.estimated_delivery)}</p>
         </div>
       </div>
+
+      <ol aria-label="Delivery stages" className="grid grid-cols-2 gap-4 border-b border-border bg-secondary/40 p-6 sm:grid-cols-3 sm:p-8 lg:grid-cols-6">
+        {shipmentStatuses.map((status, index) => {
+          const current = shipmentStatuses.findIndex((value) => value === shipment.status);
+          const complete = current >= index;
+          return <li key={status} aria-current={status === shipment.status ? "step" : undefined} className="flex items-center gap-2 lg:flex-col lg:items-start">
+            <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold", complete ? "bg-primary text-primary-foreground" : "border border-border bg-card text-muted-foreground")}>
+              {complete ? <Check className="size-4" /> : String(index + 1).padStart(2, "0")}
+            </span>
+            <span className={cn("text-xs font-bold", complete ? "text-foreground" : "text-muted-foreground")}>{status}</span>
+          </li>;
+        })}
+      </ol>
 
       <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.05fr_1.4fr]">
         <div>
@@ -242,13 +259,16 @@ function TrackingResult({ shipment }: { shipment: Shipment }) {
 
 function DetailList({ title, rows }: { title: string; rows: [string, string][] }) {
   return (
-    <section aria-label={title}>
-      <h3 className="text-sm font-extrabold text-foreground">{title}</h3>
-      <dl className="mt-4 space-y-3">
+    <section aria-label={title} className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+      <div className="flex items-center gap-3 border-b border-border bg-primary-soft/60 px-5 py-4">
+        <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">{title === "Shipment details" ? <Package className="size-4" /> : <UserRound className="size-4" />}</span>
+        <h3 className="text-base font-extrabold text-foreground">{title}</h3>
+      </div>
+      <dl className="divide-y divide-border px-5">
         {rows.map(([label, value]) => (
-          <div key={label} className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-3 text-sm">
-            <dt className="text-xs font-bold uppercase tracking-[0.08em] text-muted-foreground">{label}</dt>
-            <dd className="min-w-0 break-words font-semibold text-foreground">{value}</dd>
+          <div key={label} className="py-3.5">
+            <dt className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground">{label}</dt>
+            <dd className={cn("mt-1.5 min-w-0 break-words font-semibold text-foreground", label === "Name" || label === "Value" || label === "Shipping fee" ? "text-lg font-extrabold" : "text-sm")}>{value}</dd>
           </div>
         ))}
       </dl>
@@ -273,7 +293,7 @@ function ShipmentDetails({ shipment }: { shipment: Shipment }) {
   };
 
   return (
-    <div className="grid gap-8 border-t border-border bg-secondary/40 p-6 sm:p-8 md:grid-cols-3">
+    <div className="grid gap-5 border-t border-border bg-secondary/40 p-6 sm:p-8 md:grid-cols-3">
       <DetailList
         title="Sender"
         rows={party(shipment.sender_name, shipment.sender_country, shipment.sender_address, shipment.sender_email)}

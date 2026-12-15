@@ -7,3 +7,5 @@
 - [x] Verify tracking, navigation, forms and mobile layout.
 - [x] Add a separate admin area where only the admin creates shipments and receives a tracking code.
 - [x] Lock the admin role to the owner's email address.
+- [x] Add admin status updates with tracking history and confirmed shipment deletion.
+- [x] Make shipment details visually striking and verify management flows.

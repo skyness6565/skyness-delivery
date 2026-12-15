@@ -178,6 +178,7 @@ export type Database = {
         }
         Returns: string
       }
+      delete_shipment: { Args: { _tracking_number: string }; Returns: boolean }
       get_shipment_tracking: {
         Args: { _tracking_number: string }
         Returns: {
@@ -227,6 +228,10 @@ export type Database = {
           tracking_number: string
           updated_at: string
         }[]
+      }
+      update_shipment_status: {
+        Args: { _status: string; _tracking_number: string }
+        Returns: boolean
       }
     }
     Enums: {

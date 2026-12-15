@@ -22,6 +22,13 @@
       "when": 1797374386673,
       "tag": "0002_lock_admin_to_owner_email",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797375662697,
+      "tag": "0003_admin_shipment_status_and_delete",
+      "breakpoints": true
     }
   ]
 }

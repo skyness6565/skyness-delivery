@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { shipmentFormSchema, type ShipmentFormInput } from "./shipment-form";
+import { deleteShipmentSchema, updateShipmentStatusSchema, type ShipmentStatusInput } from "./shipment-status";
 
 // Every function here runs as the signed-in caller, so the database's admin-only rules decide access.
 
@@ -66,4 +67,24 @@ export const createShipment = createServerFn({ method: "POST" })
       };
     }
     return { trackingNumber, error: null };
+  });
+
+export const updateShipmentStatus = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: ShipmentStatusInput) => updateShipmentStatusSchema.parse(data))
+  .handler(async ({ data, context }) => {
+    const { data: updated, error } = await context.supabase.rpc("update_shipment_status", {
+      _tracking_number: data.trackingNumber, _status: data.status,
+    });
+    if (error) console.error("updateShipmentStatus failed", error.message);
+    return { error: error ? "The status could not be updated. Please try again." : !updated ? "This shipment no longer exists." : null };
+  });
+
+export const deleteShipment = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: { trackingNumber: string }) => deleteShipmentSchema.parse(data))
+  .handler(async ({ data, context }) => {
+    const { data: deleted, error } = await context.supabase.rpc("delete_shipment", { _tracking_number: data.trackingNumber });
+    if (error) console.error("deleteShipment failed", error.message);
+    return { error: error ? "The shipment could not be deleted. Please try again." : !deleted ? "This shipment no longer exists." : null };
   });
