@@ -9,3 +9,4 @@
 - [x] Lock the admin role to the owner's email address.
 - [x] Add admin status updates with tracking history and confirmed shipment deletion.
 - [x] Make shipment details visually striking and verify management flows.
+- [x] Update company/support email and faster-response copy, replace the default browser icon, and verify the pages.

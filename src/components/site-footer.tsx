@@ -14,11 +14,12 @@ export function SiteFooter() {
             Freight by land, air and sea, with clear tracking from collection to final delivery.
           </p>
           <a
-            href="mailto:hello@skynessdelivery.com"
+            href="mailto:skynessdelivery@gmail.com"
             className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-ink-foreground transition-colors hover:text-primary"
           >
-            <Mail className="size-4 text-primary" /> hello@skynessdelivery.com
+            <Mail className="size-4 text-primary" /> skynessdelivery@gmail.com
           </a>
+          <p className="mt-3 text-sm text-ink-foreground/65">Email us for a faster response.</p>
         </div>
         <div>
           <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary">Explore</p>

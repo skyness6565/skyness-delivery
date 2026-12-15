@@ -39,3 +39,4 @@ use the editor.
 - The admin role is granted by a signup trigger that matches the owner's email inside the database, never by client code or a first-come rule, so nobody else can claim it.
 - Shipment status changes use an admin-only security-invoker RPC that updates progress and appends history atomically; deletion uses an admin-only RPC and cascades to tracking events, so no orphan history remains.
 - Keep shipment status input options in `src/lib/shipment-status.ts` synchronized with the database RPC's accepted statuses, so management controls and tracking stages agree.
+- Keep the browser icon as a square PNG in public/favicon.png and link it in the root head; do not restore favicon.ico, so clients use the company's package mark.

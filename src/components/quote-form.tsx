@@ -63,7 +63,7 @@ export function QuoteForm() {
     ].join("\n");
 
     setReady(true);
-    window.location.href = `mailto:quotes@skynessdelivery.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:skynessdelivery@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   return (
@@ -116,7 +116,7 @@ export function QuoteForm() {
         Prepare quote request <ArrowUpRight />
       </Button>
       <p className="mt-4 text-xs leading-5 text-muted-foreground">
-        This opens your email app with the shipment details filled in, ready to send to our quote team.
+        This opens your email app with the shipment details filled in, ready to send to skynessdelivery@gmail.com. Email us for a faster response.
       </p>
       {ready && (
         <p role="status" className="mt-4 flex items-start gap-2 rounded-lg bg-primary-soft p-3 text-sm font-semibold text-foreground">

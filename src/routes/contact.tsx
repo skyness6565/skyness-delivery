@@ -43,12 +43,12 @@ export function ContactPage() {
             <span className="flex size-12 items-center justify-center rounded-xl bg-primary-soft text-primary">
               <Mail className="size-6" />
             </span>
-            <h2 className="display-type mt-6 text-3xl text-foreground">General enquiry</h2>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">For other questions about our freight and package services, send us an email.</p>
-            <a href="mailto:hello@skynessdelivery.com" className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-foreground hover:text-primary">
+            <h2 className="display-type mt-6 text-3xl text-foreground">Company & support</h2>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">For shipment support and questions about our freight and package services, email us for a faster response.</p>
+            <a href="mailto:skynessdelivery@gmail.com" className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-foreground hover:text-primary">
               Email our team <ArrowUpRight className="size-4 text-primary" />
             </a>
-            <p className="mt-2 break-all text-xs text-muted-foreground">hello@skynessdelivery.com</p>
+            <p className="mt-2 break-all text-xs text-muted-foreground">skynessdelivery@gmail.com</p>
           </article>
         </div>
       </section>
