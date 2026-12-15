@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+
+- Public shipment tracking uses a validated TanStack server function and a narrowly granted database lookup function, so visitors can retrieve one shipment's safe tracking fields without receiving table read access.

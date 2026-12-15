@@ -1,0 +1,7 @@
+# Skynessdelivery roadmap
+
+- [x] Build the professional responsive shipping website and freight imagery.
+- [x] Make shipment tracking the main visitor action with real shipment status results.
+- [x] Add land, air, ocean, cargo and package service content.
+- [x] Add a secondary shipping quote request flow.
+- [x] Verify tracking, navigation, forms and mobile layout.
