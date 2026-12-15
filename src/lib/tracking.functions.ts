@@ -30,7 +30,7 @@ export const trackShipment = createServerFn({ method: "GET" })
       },
     });
 
-    const { data: rows, error } = await supabasePublic.rpc("track_shipment", {
+    const { data: rows, error } = await supabasePublic.rpc("get_shipment_tracking", {
       _tracking_number: data.trackingNumber,
     });
 

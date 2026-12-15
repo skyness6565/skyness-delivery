@@ -12,6 +12,8 @@ import {
   Search,
 } from "lucide-react";
 
+import { formatMoney } from "@/lib/shipment-form";
+
 import { trackShipment } from "@/lib/tracking.functions";
 import {
   formatShipmentDate,
@@ -232,6 +234,74 @@ function TrackingResult({ shipment }: { shipment: Shipment }) {
           </ol>
         </div>
       </div>
+
+      {shipment.sender_name && <ShipmentDetails shipment={shipment} />}
+    </div>
+  );
+}
+
+function DetailList({ title, rows }: { title: string; rows: [string, string][] }) {
+  return (
+    <section aria-label={title}>
+      <h3 className="text-sm font-extrabold text-foreground">{title}</h3>
+      <dl className="mt-4 space-y-3">
+        {rows.map(([label, value]) => (
+          <div key={label} className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-3 text-sm">
+            <dt className="text-xs font-bold uppercase tracking-[0.08em] text-muted-foreground">{label}</dt>
+            <dd className="min-w-0 break-words font-semibold text-foreground">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+function ShipmentDetails({ shipment }: { shipment: Shipment }) {
+  const party = (
+    name: string | null,
+    country: string | null,
+    address: string | null,
+    email: string | null,
+  ): [string, string][] => {
+    const rows: [string, string][] = [
+      ["Name", name ?? "—"],
+      ["Country", country ?? "—"],
+      ["Address", address ?? "—"],
+    ];
+    if (email) rows.push(["Email", email]);
+    return rows;
+  };
+
+  return (
+    <div className="grid gap-8 border-t border-border bg-secondary/40 p-6 sm:p-8 md:grid-cols-3">
+      <DetailList
+        title="Sender"
+        rows={party(shipment.sender_name, shipment.sender_country, shipment.sender_address, shipment.sender_email)}
+      />
+      <DetailList
+        title="Receiver"
+        rows={party(
+          shipment.receiver_name,
+          shipment.receiver_country,
+          shipment.receiver_address,
+          shipment.receiver_email,
+        )}
+      />
+      <DetailList
+        title="Shipment details"
+        rows={[
+          ["Date", formatShipmentDate(shipment.shipment_date)],
+          ["Currency", shipment.currency ?? "—"],
+          ["Value", formatMoney(shipment.declared_value, shipment.currency)],
+          ["Shipping fee", formatMoney(shipment.shipping_fee, shipment.currency)],
+          [
+            "Delivery time",
+            shipment.delivery_days === null
+              ? "—"
+              : `${shipment.delivery_days} ${shipment.delivery_days === 1 ? "day" : "days"}`,
+          ],
+        ]}
+      />
     </div>
   );
 }

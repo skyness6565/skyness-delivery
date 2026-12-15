@@ -5,3 +5,5 @@
 - [x] Add land, air, ocean, cargo and package service content.
 - [x] Add a secondary shipping quote request flow.
 - [x] Verify tracking, navigation, forms and mobile layout.
+- [x] Add a separate admin area where only the admin creates shipments and receives a tracking code.
+- [x] Lock the admin role to the owner's email address.

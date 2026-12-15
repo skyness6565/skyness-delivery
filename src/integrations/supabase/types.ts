@@ -16,38 +16,83 @@ export type Database = {
     Tables: {
       shipments: {
         Row: {
+          created_at: string
+          created_by: string | null
+          currency: string | null
           current_location: string
+          declared_value: number | null
+          delivery_days: number | null
           destination: string
           estimated_delivery: string | null
           id: string
           origin: string
           progress: number
+          receiver_address: string | null
+          receiver_country: string | null
+          receiver_email: string | null
+          receiver_name: string | null
+          sender_address: string | null
+          sender_country: string | null
+          sender_email: string | null
+          sender_name: string | null
           service: string
+          shipment_date: string | null
+          shipping_fee: number | null
           status: string
           tracking_number: string
           updated_at: string
         }
         ComputedFields: never
         Insert: {
+          created_at?: string
+          created_by?: string | null
+          currency?: string | null
           current_location: string
+          declared_value?: number | null
+          delivery_days?: number | null
           destination: string
           estimated_delivery?: string | null
           id?: string
           origin: string
           progress?: number
+          receiver_address?: string | null
+          receiver_country?: string | null
+          receiver_email?: string | null
+          receiver_name?: string | null
+          sender_address?: string | null
+          sender_country?: string | null
+          sender_email?: string | null
+          sender_name?: string | null
           service: string
+          shipment_date?: string | null
+          shipping_fee?: number | null
           status: string
           tracking_number: string
           updated_at?: string
         }
         Update: {
+          created_at?: string
+          created_by?: string | null
+          currency?: string | null
           current_location?: string
+          declared_value?: number | null
+          delivery_days?: number | null
           destination?: string
           estimated_delivery?: string | null
           id?: string
           origin?: string
           progress?: number
+          receiver_address?: string | null
+          receiver_country?: string | null
+          receiver_email?: string | null
+          receiver_name?: string | null
+          sender_address?: string | null
+          sender_country?: string | null
+          sender_email?: string | null
+          sender_name?: string | null
           service?: string
+          shipment_date?: string | null
+          shipping_fee?: number | null
           status?: string
           tracking_number?: string
           updated_at?: string
@@ -90,11 +135,84 @@ export type Database = {
           },
         ]
       }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      create_shipment: {
+        Args: {
+          _currency: string
+          _declared_value: number
+          _delivery_days: number
+          _receiver_address: string
+          _receiver_country: string
+          _receiver_email: string
+          _receiver_name: string
+          _sender_address: string
+          _sender_country: string
+          _sender_email: string
+          _sender_name: string
+          _service: string
+          _shipment_date: string
+          _shipping_fee: number
+        }
+        Returns: string
+      }
+      get_shipment_tracking: {
+        Args: { _tracking_number: string }
+        Returns: {
+          currency: string
+          current_location: string
+          declared_value: number
+          delivery_days: number
+          destination: string
+          estimated_delivery: string
+          events: Json
+          origin: string
+          progress: number
+          receiver_address: string
+          receiver_country: string
+          receiver_email: string
+          receiver_name: string
+          sender_address: string
+          sender_country: string
+          sender_email: string
+          sender_name: string
+          service: string
+          shipment_date: string
+          shipping_fee: number
+          status: string
+          tracking_number: string
+          updated_at: string
+        }[]
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
       track_shipment: {
         Args: { _tracking_number: string }
         Returns: {
@@ -112,7 +230,7 @@ export type Database = {
       }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -239,6 +357,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const

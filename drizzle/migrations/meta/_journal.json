@@ -8,6 +8,20 @@
       "when": 1797372962214,
       "tag": "0000_create_shipment_tracking",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797374209740,
+      "tag": "0001_admin_shipment_creation",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797374386673,
+      "tag": "0002_lock_admin_to_owner_email",
+      "breakpoints": true
     }
   ]
 }

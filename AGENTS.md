@@ -32,3 +32,8 @@ use the editor.
 ## Application architecture
 
 - Public shipment tracking uses a validated TanStack server function and a narrowly granted database lookup function, so visitors can retrieve one shipment's safe tracking fields without receiving table read access.
+- The admin area lives under `src/routes/_authenticated/admin*` and renders without the visitor header and footer; the root layout hides them for `/admin`, `/auth` and `/reset-password`, so visitor navigation never links into admin.
+- Admin access is a row in `user_roles` checked by `has_role`; admin server functions run as the signed-in caller so row-level security, not the page guard, decides who may read or create shipments.
+- Shipments are created through the `create_shipment` database function, which generates the tracking code and first tracking event in one transaction, so a shipment never exists without a code.
+- Visitor tracking reads `get_shipment_tracking`; `track_shipment` is deprecated and kept only so older deployments keep working.
+- The admin role is granted by a signup trigger that matches the owner's email inside the database, never by client code or a first-come rule, so nobody else can claim it.
