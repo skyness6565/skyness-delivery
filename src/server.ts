@@ -47,9 +47,23 @@ function isH3SwallowedErrorBody(body: string): boolean {
 // Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
 // CompressionStream) or set content-encoding here or in a server route: the body gets encoded
 // twice and renders garbled.
+// Hosts other than Lovable may not set the server-side backend variables. Both values are
+// public, so fall back to the copies inlined at build time; this also covers generated code
+// that reads process.env directly.
+function ensureBackendEnv() {
+  const fallbacks: Record<string, string | undefined> = {
+    SUPABASE_URL: import.meta.env["VITE_SUPABASE_URL"],
+    SUPABASE_PUBLISHABLE_KEY: import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"],
+  };
+  for (const [name, value] of Object.entries(fallbacks)) {
+    if (!process.env[name] && value) process.env[name] = value;
+  }
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      ensureBackendEnv();
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

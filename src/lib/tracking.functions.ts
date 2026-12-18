@@ -9,8 +9,10 @@ export const trackShipment = createServerFn({ method: "GET" })
     trackingNumber: trackingNumberSchema.parse(data.trackingNumber),
   }))
   .handler(async ({ data }) => {
-    const url = process.env["SUPABASE_URL"];
-    const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+    // Both values are public; the build-time copies keep tracking working on hosts
+    // that do not set the server-side variables.
+    const url = process.env["SUPABASE_URL"] || import.meta.env["VITE_SUPABASE_URL"];
+    const key = process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
 
     if (!url || !key) {
       return { shipment: null, error: "Tracking is temporarily unavailable. Please try again shortly." };
